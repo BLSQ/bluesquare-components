@@ -25,11 +25,16 @@ export const isEmptyFilterValue = (value: any): boolean => {
     return false;
 };
 
+/** Moment / dayjs / Date. */
+const isDateObject = (value: any): boolean =>
+    value instanceof Date || typeof value?.format === 'function';
+
 const isDateRangeLike = (value: any): boolean =>
     Boolean(
         value &&
         typeof value === 'object' &&
         !Array.isArray(value) &&
+        !isDateObject(value) &&
         ('from' in value ||
             'to' in value ||
             'start' in value ||

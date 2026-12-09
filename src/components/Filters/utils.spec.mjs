@@ -64,6 +64,18 @@ describe('getActiveFilters', () => {
         assert.deepEqual(getActiveFilters(FIELDS, undefined), []);
         assert.equal(countActiveFilters(undefined, { search: 'x' }), 0);
     });
+    it('formats a daterange of moment-like dates', () => {
+        const day = str =>
+            Object.create({
+                from: () => 'relative',
+                to: () => 'relative',
+                format: () => str,
+            });
+        const period = { from: day('01/12/2026'), to: day('31/12/2026') };
+        assert.equal(formatFilterValue(FIELDS[5], period), '01/12/2026 – 31/12/2026');
+        assert.equal(formatFilterValue(FIELDS[5], { from: day('01/12/2026') }), '01/12/2026');
+        assert.equal(isFilterFieldActive(FIELDS[5], period), true);
+    });
     it('falls back to raw values when no option matches', () => {
         assert.equal(formatFilterValue(FIELDS[1], [99]), '99');
     });
